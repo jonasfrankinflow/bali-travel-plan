@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Jonas &amp; Kira — Bali 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET ─────────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Montserrat', -apple-system, sans-serif;
+      background: #FAF7F2;
+      color: #1C1917;
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --cream:      #FAF7F2;
+      --cream-dark: #F0EBE3;
+      --ink:        #1C1917;
+      --ink-mid:    #57534E;
+      --ink-muted:  #78716C;
+      --ink-light:  #A8A29E;
+
+      --c1: #E8654A; --l1: #FFF0EC;   /* Canggu    */
+      --c2: #2D8B5F; --l2: #E8F5EE;   /* Ubud      */
+      --c3: #2978B5; --l3: #E8F2FA;   /* Nusa      */
+      --c4: #9B59B6; --l4: #F3EAF8;   /* Gili      */
+      --c5: #D4A84B; --l5: #FDF6E8;   /* Uluwatu   */
+
+      --sh-s: 0 2px 8px  rgba(28,25,23,.06);
+      --sh-m: 0 6px 24px rgba(28,25,23,.10);
+      --r:    12px;
+
+      /* iPhone safe areas */
+      --safe-top:    env(safe-area-inset-top,    0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left:   env(safe-area-inset-left,   0px);
+      --safe-right:  env(safe-area-inset-right,  0px);
+    }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;          /* svh = small viewport height — avoids iOS browser chrome bug */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #0B1929;
+      padding-top: max(2rem, var(--safe-top));
+      padding-bottom: calc(5rem + var(--safe-bottom));
+      padding-left:  calc(1.25rem + var(--safe-left));
+      padding-right: calc(1.25rem + var(--safe-right));
+    }
+
+    /* Animated multi-layer gradient background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      animation: bgPulse 14s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse {
+      0%   { background:
+        radial-gradient(ellipse 90% 55% at 50% 105%, rgba(232,101,74,.40) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 15% 25%,  rgba(45,139,95,.18)  0%, transparent 50%),
+        radial-gradient(ellipse 55% 45% at 85% 15%,  rgba(41,120,181,.18) 0%, transparent 50%),
+        linear-gradient(170deg, #0B1929 0%, #0F2235 55%, #1A0F08 100%); }
+      50%  { background:
+        radial-gradient(ellipse 90% 55% at 40% 105%, rgba(212,168,75,.32)  0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 75% 20%,  rgba(45,139,95,.22)   0%, transparent 50%),
+        radial-gradient(ellipse 55% 45% at 25% 40%,  rgba(155,89,182,.14)  0%, transparent 50%),
+        linear-gradient(170deg, #0B1929 0%, #0D2030 55%, #1A0A0F 100%); }
+      100% { background:
+        radial-gradient(ellipse 90% 55% at 60% 105%, rgba(232,101,74,.45) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 45% at 30% 60%,  rgba(41,120,181,.18) 0%, transparent 50%),
+        radial-gradient(ellipse 55% 45% at 70% 10%,  rgba(212,168,75,.18) 0%, transparent 50%),
+        linear-gradient(170deg, #0B1929 0%, #0F2235 55%, #1A0F08 100%); }
+    }
+
+    /* Subtle star field */
+    .hero-stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,.7) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255,255,255,.4) 1px, transparent 1px);
+      background-size: 220px 220px, 340px 340px;
+      background-position: 0 0, 80px 80px;
+      opacity: .35;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    /* Names dedication */
+    .hero-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 5.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.88);
+      letter-spacing: .06em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .9s ease .1s both;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+    }
+    .hero-names-heart {
+      display: inline-block;
+      font-style: normal;
+      font-size: .85em;
+      color: rgba(232,101,74,.85);
+      line-height: 1;
+      animation: heartbeat 2.8s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1);    opacity: .85; }
+      14%      { transform: scale(1.22); opacity: 1;   }
+      28%      { transform: scale(1);    opacity: .85; }
+      42%      { transform: scale(1.12); opacity: 1;   }
+      56%      { transform: scale(1);    opacity: .85; }
+    }
+
+    .hero-eyebrow {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.38);
+      margin-bottom: 1rem;
+      animation: fadeUp .9s ease .22s both;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(5.5rem, 22vw, 13rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: .88;
+      color: #fff;
+      letter-spacing: -.02em;
+      animation: fadeUp .9s ease .3s both;
+      text-shadow: 0 4px 48px rgba(0,0,0,.25);
+    }
+
+    .hero-dates {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 4.5vw, 1.55rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,.6);
+      margin-top: 1.25rem;
+      letter-spacing: .04em;
+      animation: fadeUp .9s ease .45s both;
+    }
+
+    .hero-line {
+      width: 48px;
+      height: 1px;
+      background: rgba(255,255,255,.25);
+      margin: 1.75rem auto;
+      animation: fadeUp .9s ease .55s both;
+    }
+
+    .hero-tagline {
+      font-size: .68rem;
+      font-weight: 400;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      animation: fadeUp .9s ease .65s both;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .45rem;
+      margin-top: 2.5rem;
+      animation: fadeUp .9s ease .8s both;
+    }
+
+    .hero-pill {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .38rem .85rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.65);
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: calc(2rem + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.3);
+      z-index: 2;
+      animation: fadeUp .9s ease 1.1s both;
+    }
+    .scroll-cue span {
+      font-size: .58rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .scroll-cue-bar {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, rgba(255,255,255,.35), transparent);
+      animation: barPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes barPulse {
+      0%,100% { opacity: .35; transform: scaleY(1); }
+      50%      { opacity: .85; transform: scaleY(1.15); }
+    }
+
+    /* ─── PHASE NAV ──────────────────────────────────────── */
+    .phase-nav {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(250,247,242,.94);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid rgba(28,25,23,.08);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      /* account for Dynamic Island */
+      padding-top: 0;
+    }
+    .phase-nav::-webkit-scrollbar { display: none; }
+
+    .phase-nav-inner {
+      display: flex;
+      align-items: stretch;
+      min-width: max-content;
+      padding: 0 max(1rem, var(--safe-left)) 0 max(1rem, var(--safe-left));
+    }
+
+    .phase-nav-item {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .9rem .9rem;
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+      min-height: 44px; /* accessibility touch target */
+    }
+    .phase-nav-item:hover  { color: var(--ink); }
+    .phase-nav-item.active { color: var(--nav-c, var(--ink)); border-bottom-color: var(--nav-c, var(--ink)); }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ─── MAIN CONTAINER ─────────────────────────────────── */
+    .wrap {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0
+        max(1.25rem, var(--safe-right))
+        max(5rem, calc(3rem + var(--safe-bottom)))
+        max(1.25rem, var(--safe-left));
+    }
+
+    /* ─── PHASE SECTION HEADER ───────────────────────────── */
+    .phase-section { --pc: #999; --pl: #f5f5f5; }
+
+    .phase-head {
+      padding: 4.5rem 0 2.5rem;
+    }
+
+    .phase-eyebrow {
+      font-size: .62rem;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--pc);
+      margin-bottom: .75rem;
+    }
+
+    .phase-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin-bottom: 1rem;
+    }
+
+    .phase-tags {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      flex-wrap: wrap;
+    }
+
+    .phase-dates-txt {
+      font-size: .72rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: .04em;
+    }
+
+    .phase-tag {
+      font-size: .6rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--pc);
+      background: var(--pl);
+      padding: .22rem .75rem;
+      border-radius: 100px;
+      border: 1px solid color-mix(in srgb, var(--pc) 25%, transparent);
+    }
+
+    .phase-rule {
+      margin-top: 1.25rem;
+      height: 1px;
+      background: linear-gradient(to right, color-mix(in srgb, var(--pc) 40%, transparent), transparent);
+    }
+
+    /* ─── ACCOMMODATION CARD ─────────────────────────────── */
+    .accom {
+      background: var(--pl);
+      border: 1px solid color-mix(in srgb, var(--pc) 20%, transparent);
+      border-left: 4px solid var(--pc);
+      border-radius: var(--r);
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--sh-s);
+    }
+
+    .accom-label {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--pc);
+      margin-bottom: .5rem;
+    }
+
+    .accom-type {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: .3rem;
+    }
+
+    .accom-detail {
+      font-size: .72rem;
+      color: var(--ink-muted);
+      margin-bottom: .75rem;
+    }
+
+    .accom-tip {
+      font-size: .71rem;
+      color: var(--ink-mid);
+      line-height: 1.65;
+      padding: .7rem 1rem;
+      background: rgba(255,255,255,.65);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,.85);
+    }
+
+    /* ─── DAY CARD ───────────────────────────────────────── */
+    .day {
+      background: #fff;
+      border: 1px solid rgba(28,25,23,.06);
+      border-left: 3px solid var(--pc);
+      border-radius: var(--r);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: .85rem;
+      box-shadow: var(--sh-s);
+      transition: box-shadow .25s, transform .25s;
+    }
+    @media (hover: hover) {
+      .day:hover { box-shadow: var(--sh-m); transform: translateY(-2px); }
+    }
+
+    .day-head {
+      display: flex;
+      align-items: flex-start;
+      gap: .9rem;
+      margin-bottom: 1rem;
+    }
+
+    .day-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: var(--pc);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .day-meta { flex: 1; min-width: 0; }
+
+    .day-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .day-date {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      margin-top: .2rem;
+    }
+
+    .day-items { display: flex; flex-direction: column; gap: .42rem; }
+
+    .day-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+    }
+
+    .dot {
+      flex-shrink: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--pc);
+      margin-top: .58rem;
+      opacity: .65;
+    }
+
+    .day-txt {
+      font-size: .78rem;
+      font-weight: 400;
+      color: #44403C;
+      line-height: 1.65;
+    }
+
+    /* ─── LOGISTICS ──────────────────────────────────────── */
+    .logistics { padding-top: 4rem; }
+
+    .logistics-hed {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink);
+      text-align: center;
+      letter-spacing: -.01em;
+      margin-bottom: 2.25rem;
+    }
+    .logistics-hed::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--ink-light);
+      margin: 0 auto 1.4rem;
+    }
+
+    .log-grid { display: grid; gap: 1rem; }
+
+    .log-card {
+      background: #fff;
+      border: 1px solid rgba(28,25,23,.06);
+      border-radius: var(--r);
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--sh-s);
+    }
+
+    .log-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink);
+      margin-bottom: .9rem;
+      padding-bottom: .65rem;
+      border-bottom: 1px solid rgba(28,25,23,.06);
+    }
+
+    .log-items { display: flex; flex-direction: column; gap: .5rem; }
+
+    .log-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+    }
+
+    .log-n {
+      flex-shrink: 0;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .58rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: .1rem;
+    }
+
+    .log-txt {
+      font-size: .77rem;
+      color: #44403C;
+      line-height: 1.65;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .site-footer {
+      margin-top: 4rem;
+      padding: 2.5rem max(1.25rem, var(--safe-right)) max(2.5rem, calc(1.5rem + var(--safe-bottom))) max(1.25rem, var(--safe-left));
+      text-align: center;
+      border-top: 1px solid rgba(28,25,23,.08);
+    }
+
+    .footer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-bottom: .6rem;
+    }
+
+    .footer-note {
+      font-size: .63rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+    }
+
+    /* ─── SCROLL ANIMATIONS ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+
+    /* Slightly larger tap zone on pure touch devices */
+    @media (hover: none) {
+      .phase-nav-item { padding: .95rem .95rem; }
+    }
+
+    /* ── Mobile-first refinements ── */
+    @media (max-width: 430px) {
+      /* Hide pills on small phones — saves vertical space */
+      .hero-pills { display: none; }
+
+      /* Slightly tighter hero on small screens */
+      .hero {
+        padding-bottom: calc(4rem + var(--safe-bottom));
+      }
+
+      /* Larger tap area for nav */
+      .phase-nav-item { padding: 1rem .75rem; }
+
+      /* Cards flush to edges */
+      .day, .accom, .log-card {
+        border-radius: 10px;
+        padding: 1.15rem 1.2rem;
+      }
+
+      /* Slightly smaller day number badge */
+      .day-num { width: 34px; height: 34px; min-width: 34px; font-size: 1rem; }
+
+      /* Comfortable reading size */
+      .day-txt, .log-txt, .accom-tip { font-size: .8rem; }
+    }
+
+    /* Tablet and up */
+    @media (min-width: 640px) {
+      .log-grid { grid-template-columns: 1fr 1fr; }
+      .log-grid > .log-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    /* ─── REDUCED MOTION ─────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="hero" aria-label="Trip overview">
+  <div class="hero-bg"   aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <p class="hero-names">
+      Jonas
+      <span class="hero-names-heart" aria-hidden="true">&#10084;</span>
+      Kira
+    </p>
+    <p class="hero-eyebrow">A 30-day journey &bull; September 2026</p>
+    <h1 class="hero-title">Bali</h1>
+    <p class="hero-dates">1 September &mdash; 1 October 2026</p>
+    <div class="hero-line" aria-hidden="true"></div>
+    <p class="hero-tagline">Surf &nbsp;&middot;&nbsp; Culture &nbsp;&middot;&nbsp; Islands &nbsp;&middot;&nbsp; Cliffs</p>
+
+    <div class="hero-pills" aria-hidden="true">
+      <span class="hero-pill" style="border-color:rgba(232,101,74,.4); color:rgba(232,101,74,.9);">Canggu &amp; Seminyak</span>
+      <span class="hero-pill" style="border-color:rgba(45,139,95,.4);  color:rgba(45,139,95,.9);">Ubud &amp; Highlands</span>
+      <span class="hero-pill" style="border-color:rgba(41,120,181,.4); color:rgba(41,120,181,.9);">Nusa Islands</span>
+      <span class="hero-pill" style="border-color:rgba(155,89,182,.4); color:rgba(155,89,182,.9);">Gili Islands</span>
+      <span class="hero-pill" style="border-color:rgba(212,168,75,.4); color:rgba(212,168,75,.9);">Uluwatu &amp; Bukit</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true">
+    <div class="scroll-cue-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     STICKY PHASE NAV
+════════════════════════════════════════════════════════ -->
+<nav class="phase-nav" aria-label="Travel phases">
+  <div class="phase-nav-inner">
+    <a href="#p1" class="phase-nav-item" style="--nav-c:#E8654A" data-ph="p1">
+      <span class="nav-dot" style="background:#E8654A" aria-hidden="true"></span>Canggu
+    </a>
+    <a href="#p2" class="phase-nav-item" style="--nav-c:#2D8B5F" data-ph="p2">
+      <span class="nav-dot" style="background:#2D8B5F" aria-hidden="true"></span>Ubud
+    </a>
+    <a href="#p3" class="phase-nav-item" style="--nav-c:#2978B5" data-ph="p3">
+      <span class="nav-dot" style="background:#2978B5" aria-hidden="true"></span>Nusa Islands
+    </a>
+    <a href="#p4" class="phase-nav-item" style="--nav-c:#9B59B6" data-ph="p4">
+      <span class="nav-dot" style="background:#9B59B6" aria-hidden="true"></span>Gili Islands
+    </a>
+    <a href="#p5" class="phase-nav-item" style="--nav-c:#D4A84B" data-ph="p5">
+      <span class="nav-dot" style="background:#D4A84B" aria-hidden="true"></span>Uluwatu
+    </a>
+    <a href="#tips" class="phase-nav-item" style="--nav-c:#78716C" data-ph="tips">
+      <span class="nav-dot" style="background:#78716C" aria-hidden="true"></span>Tips
+    </a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTENT
+════════════════════════════════════════════════════════ -->
+<main>
+<div class="wrap">
+
+
+<!-- ██████  PHASE 1 — CANGGU & SEMINYAK  ██████ -->
+<section id="p1" class="phase-section" style="--pc:var(--c1);--pl:var(--l1)">
+
+  <div class="phase-head reveal">
+    <p class="phase-eyebrow">Phase One &nbsp;&bull;&nbsp; Sep 1&ndash;8 &nbsp;&bull;&nbsp; 8 days</p>
+    <h2 class="phase-name">Canggu &amp; Seminyak</h2>
+    <div class="phase-tags">
+      <span class="phase-dates-txt">1&ndash;8 September</span>
+      <span class="phase-tag">Surf</span>
+      <span class="phase-tag">Food</span>
+      <span class="phase-tag">Nightlife</span>
+    </div>
+    <div class="phase-rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="accom reveal">
+    <p class="accom-label">Where to Stay</p>
+    <p class="accom-type">Private Villa with Pool</p>
+    <p class="accom-detail">Pererenan / Berawa &nbsp;&middot;&nbsp; &euro;45&ndash;65/night</p>
+    <p class="accom-tip">&#128161; Book in Pererenan for quieter rice field vibes but still close to Canggu action. Berawa if you want walkable beach clubs.</p>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">1</div>
+      <div class="day-meta"><div class="day-title">Arrival &amp; Settle In</div><div class="day-date">September 1</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Land at Ngurah Rai (DPS), grab your e-VOA stamp, pay Bali tourist tax (IDR 150,000)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Private transfer or Grab to villa (~45 min)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Pick up scooter rental from villa or local shop (IDR 70&ndash;100k/day for monthly rental)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset at Batu Bolong Beach &mdash; grab a Bintang at Old Man&rsquo;s</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Warung Local for authentic Nasi Campur (IDR 35&ndash;50k)</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">2</div>
+      <div class="day-meta"><div class="day-title">Canggu Orientation Day</div><div class="day-date">September 2</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning surf lesson at Batu Bolong (great for beginners)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Brunch at Crate Caf&eacute; or Milk &amp; Madu</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore Echo Beach &mdash; watch advanced surfers from the cliffs</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Late afternoon: Finns Beach Club or The Lawn for sunset cocktails</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Ji Terrace by the Sea &mdash; incredible views, Indonesian fusion</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">3</div>
+      <div class="day-meta"><div class="day-title">Tanah Lot &amp; Rice Fields</div><div class="day-date">September 3</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning ride to Tanah Lot Temple (30 min) &mdash; arrive before 10am to avoid crowds</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore the sea temple and surrounding cliff-top shrines</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride through Tabanan rice terraces on the way back &mdash; stop for photos</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: pool time at villa or try a Balinese massage (IDR 100&ndash;150k/hr)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Evening: La Brisa beach bar &mdash; bohemian driftwood vibes, live music</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">4</div>
+      <div class="day-meta"><div class="day-title">Seminyak Day</div><div class="day-date">September 4</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride to Seminyak (15 min from Canggu)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore boutique shopping on Jl. Kayu Aya &mdash; local designers &amp; surf brands</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch: Mama San &mdash; Asian street food in a gorgeous warehouse setting</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: Potato Head Beach Club &mdash; iconic architecture, great pool &amp; DJ sets</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Sarong &mdash; arguably Bali&rsquo;s best Asian restaurant, book ahead</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">5</div>
+      <div class="day-meta"><div class="day-title">Waterfall Chase</div><div class="day-date">September 5</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Early ride to Munduk area (2hr from Canggu) &mdash; pack a jacket, it gets cool</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Banyumala Twin Waterfall &mdash; one of Bali&rsquo;s most beautiful, less touristy</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore Munduk village &mdash; coffee plantations, clove gardens</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Stop at Wanagiri Hidden Hills for the iconic lake swing photos</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return to Canggu for sunset &mdash; quick dinner at Warung Dandelion</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">6</div>
+      <div class="day-meta"><div class="day-title">Beach &amp; Chill Day</div><div class="day-date">September 6</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sleep in. Pool morning at the villa</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Late morning surf session at Echo Beach</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch: Shady Shack &mdash; great healthy/veggie bowls</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: explore Pererenan&rsquo;s rice field walks</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset: Ulu Garden &mdash; cocktails overlooking rice paddies</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Night out: Deus Ex Machina &mdash; live music, craft beer, motorcycles</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">7</div>
+      <div class="day-meta"><div class="day-title">Jimbaran &amp; Uluwatu</div><div class="day-date">September 7</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride south to Uluwatu Temple (1hr) &mdash; arrive by 4pm for Kecak Fire Dance at sunset</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Watch the mesmerizing performance on the cliff edge &mdash; book tickets in advance</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Drive to Jimbaran Bay for the legendary seafood BBQ dinner on the beach</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Pick a local warung (not the big tourist ones) &mdash; fresh grilled fish, corn, sambal</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride home under the stars</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head">
+      <div class="day-num">8</div>
+      <div class="day-meta"><div class="day-title">Last Canggu Day &amp; Pack</div><div class="day-date">September 8</div></div>
+    </div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning coffee at Hungry Bird or VIDA</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Final surf or beach time</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Pack up and ride to Ubud in the afternoon (~1hr ride through rice fields)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Check into your Ubud villa</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Evening stroll through Ubud town &mdash; dinner at Locavore To or Warung Biah Biah</div></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ██████  PHASE 2 — UBUD & HIGHLANDS  ██████ -->
+<section id="p2" class="phase-section" style="--pc:var(--c2);--pl:var(--l2)">
+
+  <div class="phase-head reveal">
+    <p class="phase-eyebrow">Phase Two &nbsp;&bull;&nbsp; Sep 9&ndash;18 &nbsp;&bull;&nbsp; 10 days</p>
+    <h2 class="phase-name">Ubud &amp; Highlands</h2>
+    <div class="phase-tags">
+      <span class="phase-dates-txt">9&ndash;18 September</span>
+      <span class="phase-tag">Culture</span>
+      <span class="phase-tag">Nature</span>
+      <span class="phase-tag">Temples</span>
+    </div>
+    <div class="phase-rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="accom reveal">
+    <p class="accom-label">Where to Stay</p>
+    <p class="accom-type">Private Villa with Pool</p>
+    <p class="accom-detail">Penestanan / Sayan / Campuhan Ridge &nbsp;&middot;&nbsp; &euro;40&ndash;60/night</p>
+    <p class="accom-tip">&#128161; Stay just outside Ubud center &mdash; Penestanan or Sayan give you jungle/rice terrace views without the town noise. 5 min scooter to everything.</p>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">9</div><div class="day-meta"><div class="day-title">Ubud Exploration</div><div class="day-date">September 9</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: Campuhan Ridge Walk &mdash; easy 30-min trek, stunning valley views</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Visit Ubud Royal Palace and Ubud Art Market (haggle hard &mdash; start at 30% of asking)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch: Clear Caf&eacute; &mdash; healthy bowls, juices, great vibe</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: Sacred Monkey Forest &mdash; bring no dangling items, the monkeys WILL grab them</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Bridges Bali &mdash; riverside fine dining with incredible valley views</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">10</div><div class="day-meta"><div class="day-title">Tegallalang &amp; Tirta Empul</div><div class="day-date">September 10</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Early morning: Tegallalang Rice Terraces &mdash; go before 9am to beat the crowds</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Walk through the rice paddies (IDR 15k entrance) &mdash; skip the tourist swings</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Drive to Tirta Empul &mdash; the holy water purification temple</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Participate in the cleansing ritual (bring a sarong, wear respectful clothing)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: traditional Balinese cooking class (~&euro;25&ndash;35pp)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: enjoy what you cooked!</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">11</div><div class="day-meta"><div class="day-title">Mount Batur Sunrise Trek</div><div class="day-date">September 11</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">2am pickup from villa &mdash; drive to base camp (1.5hrs)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Trek to the summit (2hrs, moderate difficulty) &mdash; bring a headlamp &amp; jacket</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Watch the sunrise over Lake Batur and Mount Agung &mdash; unforgettable moment</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Breakfast eggs cooked in volcanic steam at the summit</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Descend &amp; optional hot springs at Toya Devasya (IDR 150k, worth it for sore legs)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: nap! You earned it. Pool time at villa</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">12</div><div class="day-meta"><div class="day-title">East Bali Temples</div><div class="day-date">September 12</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Drive east to Lempuyang Temple &mdash; the &lsquo;Gates of Heaven&rsquo; (go EARLY, queues get insane)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Continue to Tirta Gangga Water Palace &mdash; beautiful royal bathing pools</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at a local warung in Karangasem &mdash; authentic &amp; cheap</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Stop at Taman Ujung Water Palace on the way back</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Evening: catch a traditional Legong dance at Ubud Palace (nightly at 7:30pm)</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">13</div><div class="day-meta"><div class="day-title">Yoga &amp; Wellness Day</div><div class="day-date">September 13</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning yoga class at The Yoga Barn (famous worldwide, drop-in classes available)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Brunch at Sage &mdash; farm-to-table organic restaurant</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: traditional Balinese massage &amp; herbal body treatment at Karsa Spa</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Visit ARMA Museum &mdash; excellent Balinese &amp; Indonesian art collection</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset: Sayan Valley walk</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Room4Dessert &mdash; one of Asia&rsquo;s best dessert restaurants (book well in advance)</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">14</div><div class="day-meta"><div class="day-title">Sidemen Valley Day Trip</div><div class="day-date">September 14</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride to Sidemen (1hr east) &mdash; Bali&rsquo;s most beautiful valley, still untouched</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Trek through rice terraces with a local guide &mdash; far fewer tourists than Tegallalang</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Visit a traditional weaving village &mdash; watch ikat textiles being made by hand</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch overlooking Mount Agung &mdash; one of the best views in all of Bali</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return to Ubud via back roads through traditional villages</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Mozaic &mdash; French-Balinese fine dining, tasting menu (splurge night)</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">15</div><div class="day-meta"><div class="day-title">Waterfall &amp; Hidden Temples</div><div class="day-date">September 15</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: Gunung Kawi &mdash; ancient rock-cut temples in a river valley (1000+ steps down)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Continue to Tibumana Waterfall &mdash; smaller, beautiful, easy access</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Kanto Lampo Waterfall &mdash; cascading water over rock shelves</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch: Warung Tepi Sawah &mdash; views over rice paddies, incredible duck dishes</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: explore Ubud&rsquo;s art galleries along Jl. Raya Ubud</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Evening: night market street food tour &mdash; try Babi Guling (suckling pig) if adventurous</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">16</div><div class="day-meta"><div class="day-title">Kintamani &amp; Volcano Views</div><div class="day-date">September 16</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Drive to Kintamani ridge &mdash; spectacular views of Mount Batur and the caldera lake</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Visit Pura Ulun Danu Batur &mdash; one of Bali&rsquo;s most important temples</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at a ridge restaurant overlooking the volcano</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Drive to Penglipuran Village &mdash; one of Bali&rsquo;s cleanest traditional villages</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore the immaculate bamboo village and chat with locals</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return to Ubud for evening &mdash; relaxed dinner at Hujan Locale</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">17</div><div class="day-meta"><div class="day-title">Slow Day in Ubud</div><div class="day-date">September 17</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sleep in. Breakfast at the villa overlooking the jungle</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Wander the back streets of Ubud &mdash; discover hidden temples and galleries</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at Warung Biah Biah &mdash; traditional Balinese home cooking, dirt cheap</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: Tegenungan Waterfall &mdash; the most accessible big waterfall near Ubud</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Pool &amp; packing time</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Farewell Ubud dinner at Locavore &mdash; Bali&rsquo;s #1 restaurant (book weeks ahead)</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">18</div><div class="day-meta"><div class="day-title">Transfer to Nusa Penida</div><div class="day-date">September 18</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning ride to Sanur Harbor (1hr from Ubud)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Fast boat to Nusa Penida (~30&ndash;45 min, book in advance, ~IDR 200&ndash;300k one way)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Arrange scooter rental on Nusa Penida (IDR 75&ndash;100k/day)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Check into accommodation &mdash; note: villas here are more basic than Bali mainland</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: explore the nearby area, relax on Crystal Bay beach</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset dinner at Penida Colada &mdash; great cliff-top restaurant</div></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ██████  PHASE 3 — NUSA ISLANDS  ██████ -->
+<section id="p3" class="phase-section" style="--pc:var(--c3);--pl:var(--l3)">
+
+  <div class="phase-head reveal">
+    <p class="phase-eyebrow">Phase Three &nbsp;&bull;&nbsp; Sep 19&ndash;23 &nbsp;&bull;&nbsp; 5 days</p>
+    <h2 class="phase-name">Nusa Islands</h2>
+    <div class="phase-tags">
+      <span class="phase-dates-txt">19&ndash;23 September</span>
+      <span class="phase-tag">Island Hopping</span>
+      <span class="phase-tag">Beaches</span>
+    </div>
+    <div class="phase-rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="accom reveal">
+    <p class="accom-label">Where to Stay</p>
+    <p class="accom-type">Beachfront Bungalow</p>
+    <p class="accom-detail">Crystal Bay or Toyapakeh area, Nusa Penida &nbsp;&middot;&nbsp; &euro;30&ndash;50/night</p>
+    <p class="accom-tip">&#128161; Villas with private pools are rare on Nusa Penida. Go for a quality bungalow with ocean views instead &mdash; you&rsquo;ll be out exploring anyway.</p>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">19</div><div class="day-meta"><div class="day-title">West Nusa Penida</div><div class="day-date">September 19</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Early start: Kelingking Beach (T-Rex cliff) &mdash; the iconic photo spot. Go before 8am!</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">If brave: hike down to the beach below (steep, 30min, bring water)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Broken Beach &mdash; stunning natural rock arch with turquoise water below</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Angel&rsquo;s Billabong &mdash; natural infinity pool at the cliff edge (only safe at low tide)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: snorkeling at Crystal Bay &mdash; excellent visibility, possible manta ray sightings</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner at a local warung &mdash; Nusa Penida food is simple but fresh</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">20</div><div class="day-meta"><div class="day-title">East Nusa Penida</div><div class="day-date">September 20</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride to Diamond Beach &mdash; white sand beach framed by dramatic limestone cliffs</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Atuh Beach nearby &mdash; bring shoes for the climb down, stunning once you&rsquo;re there</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Thousand Islands viewpoint (Pulau Seribu) &mdash; panoramic views of tiny offshore islands</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Treehouse at Rumah Pohon &mdash; famous Instagram spot with jaw-dropping ocean views</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return via Teletubbies Hills &mdash; strange smooth green hills, very photogenic</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset from your accommodation</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">21</div><div class="day-meta"><div class="day-title">Manta Rays &amp; Nusa Lembongan</div><div class="day-date">September 21</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: snorkeling trip to Manta Bay &mdash; swim with giant manta rays (season is perfect in Sep!)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Boat trip continues to Nusa Lembongan</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore Devil&rsquo;s Tears &mdash; dramatic blowhole &amp; crashing waves</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Walk across the Yellow Bridge to tiny Nusa Ceningan</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Blue Lagoon cliff jumping on Ceningan (if you&rsquo;re feeling bold)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return to Nusa Penida for evening</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">22</div><div class="day-meta"><div class="day-title">Chill &amp; Explore Day</div><div class="day-date">September 22</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sleep in &mdash; you&rsquo;ve been going hard. Relax morning at accommodation</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Scooter to Tembeling Beach &amp; natural pool &mdash; hidden gem, jungle trail access</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Visit Goa Giri Putri &mdash; massive cave temple, enter through a tiny crack in the rock</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: beach time at Crystal Bay or Toyapakeh for snorkeling off the beach</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Start packing for Gili Islands</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Early dinner &amp; early bed &mdash; boat day tomorrow</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">23</div><div class="day-meta"><div class="day-title">Transfer to Gili Islands</div><div class="day-date">September 23</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning fast boat from Nusa Penida to Gili Trawangan (~2.5&ndash;3hrs) or via Bali</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Alternative: boat to Padang Bai (Bali), then fast boat to Gili (~1.5hrs)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Arrive on Gili Trawangan &mdash; no motorized vehicles! Bicycle or horse cart only</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Check into beachfront accommodation</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Explore the island on foot &mdash; it&rsquo;s tiny, you can walk around it in 1.5hrs</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset: west coast beach &mdash; watch the sun set behind Bali&rsquo;s Mount Agung</div></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ██████  PHASE 4 — GILI ISLANDS  ██████ -->
+<section id="p4" class="phase-section" style="--pc:var(--c4);--pl:var(--l4)">
+
+  <div class="phase-head reveal">
+    <p class="phase-eyebrow">Phase Four &nbsp;&bull;&nbsp; Sep 24&ndash;27 &nbsp;&bull;&nbsp; 4 days</p>
+    <h2 class="phase-name">Gili Islands</h2>
+    <div class="phase-tags">
+      <span class="phase-dates-txt">24&ndash;27 September</span>
+      <span class="phase-tag">Tropical Paradise</span>
+      <span class="phase-tag">Diving</span>
+    </div>
+    <div class="phase-rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="accom reveal">
+    <p class="accom-label">Where to Stay</p>
+    <p class="accom-type">Beachfront Bungalow or Boutique Hotel</p>
+    <p class="accom-detail">Gili Trawangan &mdash; west coast for sunsets, east for calm &nbsp;&middot;&nbsp; &euro;35&ndash;55/night</p>
+    <p class="accom-tip">&#128161; Gili T&rsquo;s east side near the harbour is noisy with party bars. Stay on the west or north coast for stunning sunsets and peaceful vibes.</p>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">24</div><div class="day-meta"><div class="day-title">Gili Trawangan Vibes</div><div class="day-date">September 24</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: rent a bicycle (IDR 50k/day) &mdash; cruise the flat island roads</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Snorkeling off the north coast &mdash; turtles are almost guaranteed!</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at a beach warung &mdash; grilled fish, cold coconut, feet in the sand</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: book a fun dive or discover scuba if you&rsquo;re not certified</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset: Exile bar or Tir Na Nog &mdash; iconic Gili T sunset spots</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Night: Gili T has surprisingly good nightlife &mdash; each night a different bar hosts a party</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">25</div><div class="day-meta"><div class="day-title">3 Gili Snorkeling Trip</div><div class="day-date">September 25</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Book a boat trip hitting all 3 Gilis &mdash; snorkeling at the best spots (IDR 150&ndash;200k pp)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Gili Meno: visit the underwater statues (Nest), swim with sea turtles</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Gili Air: chill lunch on the beach &mdash; more relaxed than Gili T</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return to Gili T for afternoon</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Late afternoon: try SUP paddleboarding around the island</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Pearl Beach Lounge &mdash; elevated island dining with ocean views</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">26</div><div class="day-meta"><div class="day-title">Dive Day &amp; Island Chill</div><div class="day-date">September 26</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: two-tank dive trip (Shark Point, Turtle Heaven, or Halik Reef)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at Pituq Waroeng &mdash; amazing local Sasak food</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: absolute beach chill. Hammock. Book. Coconut. Repeat.</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Get a beachfront massage &mdash; best value massages you&rsquo;ll find</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset: cycling the entire island perimeter (easy, flat, beautiful)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Final Gili night dinner: Scallywags &mdash; legendary seafood BBQ, choose your fish from the display</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">27</div><div class="day-meta"><div class="day-title">Return to Bali (Uluwatu)</div><div class="day-date">September 27</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning fast boat from Gili T to Padang Bai, Bali (~1.5&ndash;2hrs)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Private driver or Grab from Padang Bai to Uluwatu area (~2hrs)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Check into your final villa &mdash; Uluwatu cliff-top with infinity pool</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: explore your new area, settle in</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sunset at Single Fin &mdash; legendary cliff-top bar overlooking Uluwatu surf break</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: El Kabron &mdash; Mediterranean cliff-side dining</div></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ██████  PHASE 5 — ULUWATU & BUKIT  ██████ -->
+<section id="p5" class="phase-section" style="--pc:var(--c5);--pl:var(--l5)">
+
+  <div class="phase-head reveal">
+    <p class="phase-eyebrow">Phase Five &nbsp;&bull;&nbsp; Sep 28&ndash;Oct 1 &nbsp;&bull;&nbsp; 4 days</p>
+    <h2 class="phase-name">Uluwatu &amp; Bukit</h2>
+    <div class="phase-tags">
+      <span class="phase-dates-txt">28 September &ndash; 1 October</span>
+      <span class="phase-tag">Cliffs</span>
+      <span class="phase-tag">Beaches</span>
+      <span class="phase-tag">Final Days</span>
+    </div>
+    <div class="phase-rule" aria-hidden="true"></div>
+  </div>
+
+  <div class="accom reveal">
+    <p class="accom-label">Where to Stay</p>
+    <p class="accom-type">Private Cliff-top Villa with Pool</p>
+    <p class="accom-detail">Uluwatu / Bingin / Balangan &nbsp;&middot;&nbsp; &euro;50&ndash;75/night</p>
+    <p class="accom-tip">&#128161; Bingin area is magical &mdash; hidden cliff-top villas with jaw-dropping views. Uluwatu proper for more restaurants. Both need a scooter.</p>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">28</div><div class="day-meta"><div class="day-title">Hidden Beaches of Bukit</div><div class="day-date">September 28</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: Padang Padang Beach &mdash; the small cove from &lsquo;Eat Pray Love&rsquo; fame</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Ride to Balangan Beach &mdash; longer stretch, great surf watching, relaxed vibes</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch at Cashew Tree &mdash; Bingin cliff-side caf&eacute;, amazing smoothie bowls</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: Bingin Beach &mdash; climb down the cliff steps to a surfer&rsquo;s paradise</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Watch sunset from your villa&rsquo;s infinity pool</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Ulu Cliffhouse &mdash; DJ sunset session, fancy cocktails, ocean views</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">29</div><div class="day-meta"><div class="day-title">South Coast Exploration</div><div class="day-date">September 29</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Morning: visit Nyang Nyang Beach &mdash; longest untouched beach in Bukit, steep stairs down</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Green Bowl Beach &mdash; another hidden gem with caves and clear snorkeling water</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Lunch: Drifter Surf Caf&eacute; &mdash; great food, relaxed atmosphere</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Afternoon: Sundays Beach Club &mdash; take the inclinator down the cliff to a private beach</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Order a day bed, snorkel in the clear water, total luxury for ~&euro;30&ndash;50 day pass</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Dinner: Dugong &mdash; local warung with surprisingly excellent food at local prices</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">30</div><div class="day-meta"><div class="day-title">Final Full Day &mdash; Your Favorites</div><div class="day-date">September 30</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Revisit your favorite spots or try what you missed</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Suggestion: sunrise yoga, then revisit a beach you loved</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">A proper Balinese farewell dinner &mdash; maybe Jimbaran seafood on the beach again</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Pack your bags with memories (and way too many sarongs from markets)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Final sunset: wherever felt most like home this month</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Rest up for departure</div></div>
+    </div>
+  </div>
+
+  <div class="day reveal">
+    <div class="day-head"><div class="day-num">31</div><div class="day-meta"><div class="day-title">Departure Day</div><div class="day-date">October 1</div></div></div>
+    <div class="day-items">
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Return scooter</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Transfer to Ngurah Rai Airport (~30&ndash;40min from Uluwatu)</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Allow 3hrs before flight for international departure</div></div>
+      <div class="day-item"><div class="dot"></div><div class="day-txt">Sampai jumpa, Bali! (See you again, Bali!)</div></div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ██████  LOGISTICS  ██████ -->
+<section id="tips" class="logistics">
+
+  <h2 class="logistics-hed reveal">Logistics &amp; Tips</h2>
+
+  <div class="log-grid">
+
+    <div class="log-card reveal">
+      <h3>&#128210;&nbsp; Visa (Critical for 30 days)</h3>
+      <div class="log-items">
+        <div class="log-item"><div class="log-n">1</div><div class="log-txt">Get e-VOA online BEFORE flying (IDR 500,000 / ~&euro;30 per person)</div></div>
+        <div class="log-item"><div class="log-n">2</div><div class="log-txt">VOA is valid for 30 days &mdash; your trip fits perfectly (Sep 1 &ndash; Oct 1)</div></div>
+        <div class="log-item"><div class="log-n">3</div><div class="log-txt">If you need to extend: visit immigration office in person (since June 2025 rule), use an agent (~&euro;40&ndash;50)</div></div>
+        <div class="log-item"><div class="log-n">4</div><div class="log-txt">Passport must have 6+ months validity from Sep 1</div></div>
+        <div class="log-item"><div class="log-n">5</div><div class="log-txt">Bring proof of outbound flight</div></div>
+      </div>
+    </div>
+
+    <div class="log-card reveal">
+      <h3>&#128757;&nbsp; Scooter Rental</h3>
+      <div class="log-items">
+        <div class="log-item"><div class="log-n">1</div><div class="log-txt">Get an International Driving Permit (IDP) BEFORE leaving Denmark &mdash; police are cracking down</div></div>
+        <div class="log-item"><div class="log-n">2</div><div class="log-txt">Monthly rental: IDR 1&ndash;1.5M (~&euro;55&ndash;85) for an automatic 125cc scooter</div></div>
+        <div class="log-item"><div class="log-n">3</div><div class="log-txt">Always wear helmet, drive defensively, avoid riding at night if possible</div></div>
+        <div class="log-item"><div class="log-n">4</div><div class="log-txt">Get travel insurance that specifically covers motorcycle riding (most don&rsquo;t by default)</div></div>
+        <div class="log-item"><div class="log-n">5</div><div class="log-txt">Gasoline: IDR 10&ndash;15k per fill from roadside shops (glass bottles) or Pertamina stations</div></div>
+      </div>
+    </div>
+
+    <div class="log-card reveal">
+      <h3>&#128176;&nbsp; Budget Breakdown (~&euro;120/day for two)</h3>
+      <div class="log-items">
+        <div class="log-item"><div class="log-n">1</div><div class="log-txt">Accommodation: &euro;45&ndash;65/night (private villa with pool)</div></div>
+        <div class="log-item"><div class="log-n">2</div><div class="log-txt">Food for two: &euro;25&ndash;35/day (mix of warungs, caf&eacute;s, one nice dinner)</div></div>
+        <div class="log-item"><div class="log-n">3</div><div class="log-txt">Scooter + fuel: &euro;3&ndash;4/day</div></div>
+        <div class="log-item"><div class="log-n">4</div><div class="log-txt">Activities: &euro;15&ndash;25/day average (some days free, some days &euro;50+ for diving etc)</div></div>
+        <div class="log-item"><div class="log-n">5</div><div class="log-txt">Misc (laundry, water, sim, tips): &euro;5&ndash;10/day</div></div>
+        <div class="log-item"><div class="log-n">6</div><div class="log-txt">30-day total estimate: &euro;3,600&ndash;4,200 for TWO people (excluding flights)</div></div>
+      </div>
+    </div>
+
+    <div class="log-card reveal">
+      <h3>&#127890;&nbsp; Packing Essentials</h3>
+      <div class="log-items">
+        <div class="log-item"><div class="log-n">1</div><div class="log-txt">International Driving Permit &mdash; cannot stress this enough</div></div>
+        <div class="log-item"><div class="log-n">2</div><div class="log-txt">Sunscreen SPF50+ (expensive in Bali, bring from home)</div></div>
+        <div class="log-item"><div class="log-n">3</div><div class="log-txt">Reef-safe sunscreen for snorkeling</div></div>
+        <div class="log-item"><div class="log-n">4</div><div class="log-txt">Light rain jacket (just in case, late Sep can get occasional showers)</div></div>
+        <div class="log-item"><div class="log-n">5</div><div class="log-txt">Sarong (or buy one there for IDR 50k) &mdash; needed for ALL temple visits</div></div>
+        <div class="log-item"><div class="log-n">6</div><div class="log-txt">Dry bag for island hopping boats</div></div>
+        <div class="log-item"><div class="log-n">7</div><div class="log-txt">Insect repellent &mdash; especially for Ubud and rice field areas</div></div>
+        <div class="log-item"><div class="log-n">8</div><div class="log-txt">Water shoes for rocky beaches</div></div>
+      </div>
+    </div>
+
+    <div class="log-card reveal">
+      <h3>&#129488;&nbsp; Insider Tips</h3>
+      <div class="log-items">
+        <div class="log-item"><div class="log-n">1</div><div class="log-txt">Pay Bali tourist tax (IDR 150k) online before arrival to skip queues</div></div>
+        <div class="log-item"><div class="log-n">2</div><div class="log-txt">Get a local SIM (Telkomsel) at the airport &mdash; unlimited data for ~IDR 100k/month</div></div>
+        <div class="log-item"><div class="log-n">3</div><div class="log-txt">Cash is king in warungs and markets &mdash; ATMs charge fees, withdraw larger amounts</div></div>
+        <div class="log-item"><div class="log-n">4</div><div class="log-txt">Bali&rsquo;s traffic is genuinely terrible in the south &mdash; plan routes to avoid peak hours (8&ndash;10am, 5&ndash;7pm)</div></div>
+        <div class="log-item"><div class="log-n">5</div><div class="log-txt">Temple dress code: knees and shoulders covered, sarong provided or bring your own</div></div>
+        <div class="log-item"><div class="log-n">6</div><div class="log-txt">Negotiate prices at markets &mdash; start at 25&ndash;30% of asking and meet around 40&ndash;50%</div></div>
+        <div class="log-item"><div class="log-n">7</div><div class="log-txt">Tipping: not expected everywhere, but IDR 10&ndash;20k for good warung service is appreciated</div></div>
+        <div class="log-item"><div class="log-n">8</div><div class="log-txt">Download Grab (Southeast Asia&rsquo;s Uber) &mdash; useful backup to scooter</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+</div><!-- /wrap -->
+
+<footer class="site-footer">
+  <p class="footer-title">Sampai jumpa, Bali</p>
+  <p class="footer-note">Prices in IDR &amp; EUR &nbsp;&middot;&nbsp; Verify visa info before booking</p>
+</footer>
+
+</main>
+
+<script>
+  /* ── Scroll reveal ─────────────────────────────────── */
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); } });
+  }, { threshold: 0.06, rootMargin: '0px 0px -32px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* ── Active phase nav ──────────────────────────────── */
+  const sections  = Array.from(document.querySelectorAll('section[id], .logistics'));
+  const navLinks  = Array.from(document.querySelectorAll('.phase-nav-item'));
+
+  const activeObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id   = e.target.id || 'tips';
+      const link = document.querySelector(`.phase-nav-item[href="#${id}"]`);
+      if (!link) return;
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+      /* auto-scroll nav to keep active item visible */
+      link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    });
+  }, { threshold: 0, rootMargin: '-15% 0px -70% 0px' });
+
+  sections.forEach(s => activeObs.observe(s));
+</script>
+
+</body>
+</html>
