@@ -480,6 +480,76 @@
       border-bottom: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
     }
 
+    /* ─── SIDE-BY-SIDE COMPARISON ────────────────────────── */
+    .accom-compare-label {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--pc);
+      margin-bottom: .5rem;
+    }
+    .accom-compare-note {
+      font-size: .68rem;
+      color: var(--ink-muted);
+      margin-bottom: .9rem;
+    }
+    .accom-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .accom-choice {
+      background: var(--pl);
+      border: 1px solid color-mix(in srgb, var(--pc) 20%, transparent);
+      border-radius: var(--r);
+      overflow: hidden;
+      box-shadow: var(--sh-s);
+      display: flex;
+      flex-direction: column;
+    }
+    .accom-choice-media { aspect-ratio: 4 / 3; overflow: hidden; }
+    .accom-choice-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .accom-choice-body {
+      padding: .9rem 1rem 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .accom-choice-status {
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 99px;
+      display: inline-block;
+      width: fit-content;
+      margin-bottom: .55rem;
+    }
+    .accom-choice-status.avail { background: rgba(45,139,95,.14); color: #2D8B5F; }
+    .accom-choice-status.unavail { background: rgba(232,101,74,.14); color: #E8654A; }
+    .accom-choice-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: .25rem;
+    }
+    .accom-choice-detail { font-size: .68rem; color: var(--ink-muted); margin-bottom: .55rem; line-height: 1.5; }
+    .accom-choice-link {
+      margin-top: auto;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--pc);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--pc) 45%, transparent);
+      align-self: flex-start;
+      padding-bottom: 1px;
+    }
+    .accom-choice-link:hover { border-color: var(--pc); }
+
     /* ─── DAY CARD ───────────────────────────────────────── */
     .day {
       background: #fff;
@@ -966,13 +1036,40 @@
     <div class="phase-rule" aria-hidden="true"></div>
   </div>
 
-  <div class="accom reveal">
-    <div class="accom-media"><img src="https://a0.muscache.com/im/pictures/miso/Hosting-704186198843473738/original/879e5e0c-8278-4772-8d9b-fb4cf27dcd0b.jpeg" alt="Pondok Bagus 1, Penestanan, Ubud" loading="lazy"></div>
-    <p class="accom-label">Where to Stay</p>
-    <p class="accom-type">Pondok Bagus 1</p>
-    <p class="accom-detail">Penestanan, Ubud &nbsp;&middot;&nbsp; ~&euro;57/night &nbsp;&middot;&nbsp; 15 nights</p>
-    <p class="accom-tip">&#128161; Private pool, rice-field lane 5&ndash;10 min to center &mdash; jungle views without the town noise. Now that Nusa Penida is a day trip (day 18), not an overnight, book straight through Sep 9&ndash;23 &mdash; message the host directly for the 15-night rate, long-stay discounts often aren&rsquo;t shown in the nightly price.</p>
-    <a class="accom-link" href="https://www.airbnb.com/rooms/704186198843473738" target="_blank" rel="noopener">View &amp; book on Airbnb &rarr;</a>
+  <div class="accom-compare-label">Where to Stay &mdash; Choose One</div>
+  <p class="accom-compare-note">Availability checked Jul 26 for Sep 9&ndash;23 (14 nights) &mdash; Airbnb/Booking.com calendars shift daily, so re-check before booking. Tell me which one you pick and I&rsquo;ll make it the featured card.</p>
+  <div class="accom-compare reveal">
+
+    <div class="accom-choice">
+      <div class="accom-choice-media"><img src="https://a0.muscache.com/im/pictures/miso/Hosting-704186198843473738/original/879e5e0c-8278-4772-8d9b-fb4cf27dcd0b.jpeg" alt="Pondok Bagus 1, Penestanan, Ubud" loading="lazy"></div>
+      <div class="accom-choice-body">
+        <span class="accom-choice-status unavail">Not available for full stay</span>
+        <p class="accom-choice-name">Pondok Bagus 1</p>
+        <p class="accom-choice-detail">Penestanan &middot; ~&euro;57/night &middot; 4.92&#9733; (182 reviews)<br>Private pool, rice-field lane 5&ndash;10 min to center. Airbnb shows Sep 9&ndash;23 as blocked &mdash; message the host, it may free up or split around a short gap.</p>
+        <a class="accom-choice-link" href="https://www.airbnb.com/rooms/704186198843473738" target="_blank" rel="noopener">View on Airbnb &rarr;</a>
+      </div>
+    </div>
+
+    <div class="accom-choice">
+      <div class="accom-choice-media"><img src="https://q-xx.bstatic.com/xdata/images/hotel/608x352/215570867.webp?k=a5259b66fbaf999d50a10dc9ddd50d5e457ae31ed5f47acd1cba2bb37dcc87fd&o=" alt="Rumah Karda Ubud" loading="lazy"></div>
+      <div class="accom-choice-body">
+        <span class="accom-choice-status unavail">Not available for full stay</span>
+        <p class="accom-choice-name">Rumah Karda Ubud</p>
+        <p class="accom-choice-detail">Sayan/Penestanan &middot; ~&euro;51/night &middot; 9.2 (159 reviews)<br>Booking.com marks it &ldquo;unavailable for your dates&rdquo; for the full Sep 9&ndash;23 span &mdash; worth a direct message in case of a late cancellation.</p>
+        <a class="accom-choice-link" href="https://www.booking.com/hotel/id/rumah-karda-ubud-ubud26.html" target="_blank" rel="noopener">View on Booking.com &rarr;</a>
+      </div>
+    </div>
+
+    <div class="accom-choice">
+      <div class="accom-choice-media"><img src="https://a0.muscache.com/im/pictures/miso/Hosting-1101064353982231806/original/e312d77c-9963-4154-bc5f-e0db57a7fdd2.jpeg" alt="Pondok Gadri Private Villa, Ubud" loading="lazy"></div>
+      <div class="accom-choice-body">
+        <span class="accom-choice-status avail">Confirmed available</span>
+        <p class="accom-choice-name">Pondok Gadri</p>
+        <p class="accom-choice-detail">Penestanan &middot; &euro;799 total (~&euro;57/night) &middot; 4.5&#9733; (2 reviews)<br>Private pool, rice-field lane. Only pick of the three actually bookable for the full Sep 9&ndash;23 window right now &mdash; but thin review count, read them before committing.</p>
+        <a class="accom-choice-link" href="https://www.airbnb.com/rooms/1101064353982231806" target="_blank" rel="noopener">View on Airbnb &rarr;</a>
+      </div>
+    </div>
+
   </div>
 
   <div class="day reveal">
